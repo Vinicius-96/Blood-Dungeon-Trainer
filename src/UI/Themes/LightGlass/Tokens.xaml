@@ -1,0 +1,77 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Cores -->
+    <Color x:Key="Color.Text">#F0F5F5</Color>
+    <Color x:Key="Color.TextShine">#8C96A8</Color>
+    <Color x:Key="Color.Shadow">#000000</Color>
+    <SolidColorBrush x:Key="Brush.Accent" Color="#65E2F4" />
+    <SolidColorBrush x:Key="Brush.OnAccent" Color="#0D0F12" />
+    <SolidColorBrush x:Key="Brush.Window" Color="#0D0F12" />
+    <SolidColorBrush x:Key="Brush.WindowBorder" Color="#2A2C2E" />
+    <SolidColorBrush x:Key="Brush.Card" Color="#101114" />
+    <SolidColorBrush x:Key="Brush.CardBorder" Color="#17FFFFFF" />
+    <SolidColorBrush x:Key="Brush.Divider" Color="#17FFFFFF" />
+    <SolidColorBrush x:Key="Brush.GlassFogStrong" Color="#1C1D20" />
+    <SolidColorBrush x:Key="Brush.GlassFogSoft" Color="#1C1D20" />
+    <SolidColorBrush x:Key="Brush.Text" Color="{StaticResource Color.Text}" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="#99FFFFFF" />
+    <SolidColorBrush x:Key="Brush.HotkeyText" Color="#CCFFFFFF" />
+    <SolidColorBrush x:Key="Brush.HotkeyBackground" Color="#0DFFFFFF" />
+    <SolidColorBrush x:Key="Brush.SliderTrack" Color="#2EFFFFFF" />
+    <SolidColorBrush x:Key="Brush.SwitchOff" Color="#8C96A8" />
+    <SolidColorBrush x:Key="Brush.SwitchOffBackground" Color="#1C1D20" />
+    <SolidColorBrush x:Key="Brush.Button" Color="#1C1D20" />
+    <SolidColorBrush x:Key="Brush.ButtonBorder" Color="#1FFFFFFF" />
+    <SolidColorBrush x:Key="Brush.Hover" Color="#2A2C30" />
+    <SolidColorBrush x:Key="Brush.Action" Color="#F0F5F5" />
+    <SolidColorBrush x:Key="Brush.ActionPressed" Color="#CDD3D3" />
+    <SolidColorBrush x:Key="Brush.OnAction" Color="#0D0F12" />
+    <SolidColorBrush x:Key="Brush.Store" Color="#107C10" />
+    <SolidColorBrush x:Key="Brush.OnStore" Color="#FFFFFF" />
+
+    <!-- Raios -->
+    <CornerRadius x:Key="Radius.Window">10</CornerRadius>
+    <CornerRadius x:Key="Radius.Card">8</CornerRadius>
+    <CornerRadius x:Key="Radius.Button">6</CornerRadius>
+    <CornerRadius x:Key="Radius.Badge">4</CornerRadius>
+    <CornerRadius x:Key="Radius.Switch">12</CornerRadius>
+
+    <!-- Dimensões -->
+    <sys:Double x:Key="Size.WindowWidth">768</sys:Double>
+    <sys:Double x:Key="Size.WindowHeight">740</sys:Double>
+    <sys:Double x:Key="Size.Cover">112</sys:Double>
+    <sys:Double x:Key="Size.LogoHeight">28</sys:Double>
+    <sys:Double x:Key="Size.HitTarget">44</sys:Double>
+    <sys:Double x:Key="Size.IconTile">22</sys:Double>
+    <sys:Double x:Key="Size.RowHeight">50</sys:Double>
+    <sys:Double x:Key="Size.BadgeHeight">20</sys:Double>
+    <sys:Double x:Key="Size.HotkeyWidth">54</sys:Double>
+    <sys:Double x:Key="Size.HotkeyHeight">26</sys:Double>
+    <sys:Double x:Key="Size.SwitchWidth">42</sys:Double>
+    <sys:Double x:Key="Size.SwitchHeight">24</sys:Double>
+    <sys:Double x:Key="Size.SwitchKnob">15</sys:Double>
+    <sys:Double x:Key="Size.SliderThumb">14</sys:Double>
+    <sys:Double x:Key="Size.SliderTrack">4</sys:Double>
+
+    <GridLength x:Key="Column.Hotkey">54</GridLength>
+
+    <!-- Tipografia -->
+    <FontFamily x:Key="Font.UI">pack://application:,,,/Trainer;component/UI/Assets/Fonts/#Hanken Grotesk, Segoe UI</FontFamily>
+    <!-- The open font closest to the letters of the logo -->
+    <FontFamily x:Key="Font.Brand">pack://application:,,,/Trainer;component/UI/Assets/Fonts/#Red Hat Text, Segoe UI</FontFamily>
+    <sys:Double x:Key="FontSize.GameTitle">28</sys:Double>
+    <sys:Double x:Key="FontSize.Count">20</sys:Double>
+    <sys:Double x:Key="FontSize.CardTitle">16</sys:Double>
+    <sys:Double x:Key="FontSize.Body">15</sys:Double>
+    <sys:Double x:Key="FontSize.Secondary">14</sys:Double>
+    <sys:Double x:Key="FontSize.Caption">13</sys:Double>
+    <sys:Double x:Key="FontSize.Badge">12</sys:Double>
+
+    <!-- Espaçamentos -->
+    <Thickness x:Key="Padding.StatusCard">16,9,16,9</Thickness>
+    <Thickness x:Key="Padding.FeatureCard">16,12,14,0</Thickness>
+    <Thickness x:Key="Padding.Button">10,0,15,0</Thickness>
+    <Thickness x:Key="Padding.Badge">8,0,8,0</Thickness>
+</ResourceDictionary>

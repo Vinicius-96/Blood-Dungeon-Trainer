@@ -1,0 +1,202 @@
+<Window x:Class="Trainer.UI.Views.TrainerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:Trainer.UI.Controls"
+        xmlns:s="clr-namespace:Trainer.UI.Services"
+        Title="Trainer" Width="{DynamicResource Size.WindowWidth}" Height="{DynamicResource Size.WindowHeight}"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="CanMinimize"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextRenderingMode="Grayscale" TextOptions.TextHintingMode="Animated"
+        FontFamily="{DynamicResource Font.UI}" FontSize="15" Foreground="{DynamicResource Brush.Text}">
+    <Border x:Name="Frame" Background="{DynamicResource Brush.Window}" BorderBrush="{DynamicResource Brush.WindowBorder}" BorderThickness="1" CornerRadius="{DynamicResource Radius.Window}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="76" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="59" />
+                <RowDefinition Height="16" />
+                <RowDefinition />
+                <RowDefinition Height="80" />
+                <RowDefinition Height="40" />
+            </Grid.RowDefinitions>
+
+            <!-- Header; its empty area moves the window -->
+            <Grid x:Name="DragArea" Background="Transparent" MouseLeftButtonDown="OnDrag">
+                <Control Template="{DynamicResource BrandLogo}" Focusable="False" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,28,0,0" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,20,12,0">
+                    <Button x:Name="LanguageButton" Style="{DynamicResource HeaderButton}" Padding="12,0" Click="OnLanguage" s:Localized.NameKey="Window.Language">
+                        <StackPanel Orientation="Horizontal">
+                            <c:CssText Text="{Binding LanguageLabel}" FontSize="14" FontWeight="Medium" VerticalAlignment="Center" />
+                            <Path Margin="8,0,0,0" Width="10" Height="10" VerticalAlignment="Center" UseLayoutRounding="False" SnapsToDevicePixels="False"
+                                  Stroke="{DynamicResource Brush.Text}" StrokeThickness="1.5" Data="M1.5,3.2 L5,6.8 L8.5,3.2" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="MinimizeButton" Style="{DynamicResource HeaderButton}" Width="44" Click="OnMinimize" s:Localized.NameKey="Window.Minimize">
+                        <Path Width="14" Height="14" UseLayoutRounding="False" SnapsToDevicePixels="False" Stroke="{DynamicResource Brush.Text}" StrokeThickness="1.5" Data="M2,7 H12" />
+                    </Button>
+                    <Button x:Name="CloseButton" Style="{DynamicResource HeaderButton}" Width="44" Click="OnClose" s:Localized.NameKey="Window.Close">
+                        <Path Width="14" Height="14" UseLayoutRounding="False" SnapsToDevicePixels="False" Stroke="{DynamicResource Brush.Text}" StrokeThickness="1.5" Data="M2.5,2.5 L11.5,11.5 M11.5,2.5 L2.5,11.5" />
+                    </Button>
+                </StackPanel>
+                <Popup x:Name="LanguageMenu" PlacementTarget="{Binding ElementName=LanguageButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+                    <Border Background="{DynamicResource Brush.Button}" BorderBrush="{DynamicResource Brush.ButtonBorder}" BorderThickness="1" CornerRadius="{DynamicResource Radius.Button}">
+                        <ItemsControl ItemsSource="{Binding Languages}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{DynamicResource HeaderButton}" Padding="12,0" Click="OnLanguageChosen" CommandParameter="{Binding Code}"
+                                            Command="{Binding DataContext.LanguageCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}">
+                                        <TextBlock Text="{Binding Label}" FontFamily="{DynamicResource Font.UI}" FontSize="14" FontWeight="Medium" Typography.Capitals="Normal" />
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                </Popup>
+            </Grid>
+
+            <!-- Cover and name of the game; without a cover the name takes its place -->
+            <DockPanel Grid.Row="1" Margin="24,6,24,18">
+                <c:CoverCard x:Name="CoverCard" Source="{Binding Cover}" Width="{DynamicResource Size.Cover}" Height="{DynamicResource Size.Cover}" Margin="0,0,16,0">
+                    <c:CoverCard.Style>
+                        <Style TargetType="c:CoverCard">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Cover}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </c:CoverCard.Style>
+                </c:CoverCard>
+                <Grid VerticalAlignment="Center">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Cover}" Value="{x:Null}"><Setter Property="Margin" Value="0,6,0,0" /></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <StackPanel x:Name="GameTitle" HorizontalAlignment="Left">
+                        <c:CssText Text="{Binding GameName}" FontSize="{DynamicResource FontSize.GameTitle}" FontWeight="SemiBold" LineHeight="34" LetterSpacing="-0.28" HorizontalAlignment="Left" />
+                        <Control Template="{DynamicResource PlatformBadge}" Focusable="False" HorizontalAlignment="Left" Margin="0,8,0,0" />
+                        <StackPanel x:Name="GameVersion" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,8,0,0">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding GameVersion}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <c:CssText s:Localized.Key="Label.Version" FontSize="{DynamicResource FontSize.Caption}" Foreground="{DynamicResource Brush.TextSecondary}" LineHeight="18" />
+                            <c:CssText Text="{Binding GameVersion}" FontSize="{DynamicResource FontSize.Caption}" FontWeight="SemiBold" LineHeight="18" Margin="5,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </DockPanel>
+
+            <!-- Status -->
+            <Grid Grid.Row="2" Margin="24,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <c:GlassCard Glass="Connection" Padding="{DynamicResource Padding.StatusCard}">
+                    <Grid AutomationProperties.LiveSetting="Polite">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="20" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Control Template="{DynamicResource ConnectionIcon}" Focusable="False" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <c:CssText Style="{DynamicResource ShiningText}" s:Localized.Key="{Binding StatusKey}" FontWeight="SemiBold" LineHeight="20.25" HorizontalAlignment="Left" />
+                            <c:CssText s:Localized.Key="{Binding DetailKey}" FontSize="{DynamicResource FontSize.Secondary}" Foreground="{DynamicResource Brush.TextSecondary}" LineHeight="18.9" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </Grid>
+                </c:GlassCard>
+                <c:GlassCard Grid.Column="2" Glass="ActiveMods" Padding="{DynamicResource Padding.StatusCard}">
+                    <Grid>
+                        <c:CssText s:Localized.Key="Status.ActiveMods" FontWeight="SemiBold" LineHeight="20.25" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,9,0,0" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <c:CssText Text="{Binding ActiveCount}" FontSize="{DynamicResource FontSize.Count}" FontWeight="SemiBold" VerticalAlignment="Top" LineHeight="26" />
+                            <c:CssText Text="{Binding TotalText}" Foreground="{DynamicResource Brush.TextSecondary}" VerticalAlignment="Top" LineHeight="30" Margin="0,0,0,-4" />
+                        </StackPanel>
+                    </Grid>
+                </c:GlassCard>
+            </Grid>
+
+            <!-- Mods; scrolls only when the screen is too short. The margins leave room for the card shadows. -->
+            <ScrollViewer x:Name="ModsScroll" Grid.Row="4" Margin="0,-16,0,-36" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <Grid Margin="24,16,24,36" VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <c:GlassCard Glass="LeftPanel" Padding="{DynamicResource Padding.FeatureCard}">
+                    <ContentControl Content="{Binding Categories[0]}" Focusable="False" />
+                </c:GlassCard>
+                <c:GlassCard Grid.Column="2" Glass="RightPanel" Padding="{DynamicResource Padding.FeatureCard}">
+                    <ContentControl Content="{Binding Categories[1]}" Focusable="False" />
+                </c:GlassCard>
+            </Grid>
+            </ScrollViewer>
+
+            <!-- Connected process, on the same line as the actions -->
+            <StackPanel Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="24,0,0,19">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasProcess}" Value="False"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <StackPanel Orientation="Horizontal">
+                    <c:CssText s:Localized.Key="Process.Name" FontSize="{DynamicResource FontSize.Caption}" Foreground="{DynamicResource Brush.TextSecondary}" LineHeight="19" />
+                    <c:CssText Style="{DynamicResource ShiningText}" Text="{Binding ProcessName}" FontSize="{DynamicResource FontSize.Caption}" FontWeight="SemiBold" LineHeight="19" Margin="5,0,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <c:CssText s:Localized.Key="Process.Id" FontSize="{DynamicResource FontSize.Caption}" Foreground="{DynamicResource Brush.TextSecondary}" LineHeight="19" />
+                    <c:CssText Style="{DynamicResource ShiningText}" Text="{Binding ProcessId}" FontSize="{DynamicResource FontSize.Caption}" FontWeight="SemiBold" LineHeight="19" Margin="5,0,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Actions -->
+            <UniformGrid Grid.Row="5" Columns="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="24,0,24,13">
+                <!-- Both as wide as the longest text -->
+                <c:ActionButton Margin="0,0,4,0" Command="{Binding ResetCommand}" IsEnabled="{Binding CanReset}" s:Localized.NameKey="Action.ResetAll" Spins="True"
+                                Icon="M2.5,8 A5.5,5.5 0 1 0 4.1,4.1 L2.5,5.7 M2.5,2.4 V5.7 H5.8">
+                    <c:CssText s:Localized.Key="Action.ResetAll" FontWeight="Medium" />
+                </c:ActionButton>
+                <c:ActionButton Command="{Binding ConnectionCommand}" Margin="4,0,0,0" s:Localized.NameKey="{Binding ConnectionActionKey}">
+                    <c:ActionButton.Style>
+                        <Style TargetType="c:ActionButton" BasedOn="{StaticResource {x:Type c:ActionButton}}">
+                            <Setter Property="Icon" Value="M8,1.8 V7.5 M4.6,4 A5.6,5.6 0 1 0 11.4,4" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                    <Setter Property="Icon" Value="M5.5,1.5 V4.75 M10.5,1.5 V4.75 M3,4.75 H13 M4.2,4.75 V7.5 A3.8,3.8 0 0 0 11.8,7.5 V4.75 M8,11.3 V14.5" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </c:ActionButton.Style>
+                    <Grid>
+                        <!-- Both labels keep their room, so the buttons stay in place when the text changes. -->
+                        <c:CssText s:Localized.Key="Action.Disconnect" FontWeight="Medium" Visibility="Hidden" />
+                        <c:CssText s:Localized.Key="Action.Reconnect" FontWeight="Medium" Visibility="Hidden" />
+                        <c:CssText s:Localized.Key="{Binding ConnectionActionKey}" FontWeight="Medium" />
+                    </Grid>
+                </c:ActionButton>
+            </UniformGrid>
+
+            <!-- Footer -->
+            <Grid Grid.Row="6" Margin="24,0" TextElement.FontSize="13" TextElement.Foreground="{DynamicResource Brush.TextSecondary}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <!-- As tall as the capitals and on the same baseline -->
+                    <Control Template="{DynamicResource BrandName}" Foreground="{DynamicResource Brush.TextSecondary}" Focusable="False" Height="9" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                    <c:CssText Text="© 2026" Margin="5,0,0,0" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <c:CssText s:Localized.Key="Label.Version" FontFamily="{DynamicResource Font.Brand}" FontWeight="Bold" />
+                    <c:CssText Text="{Binding Version}" Foreground="{DynamicResource Brush.Text}" FontWeight="SemiBold" Margin="5,0,0,0" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

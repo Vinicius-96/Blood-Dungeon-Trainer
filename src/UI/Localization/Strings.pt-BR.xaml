@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="Connection.Initializing">Detectando jogo...</sys:String>
+    <sys:String x:Key="Connection.Initializing.Detail">Iniciando</sys:String>
+    <sys:String x:Key="Connection.Detecting">Detectando jogo...</sys:String>
+    <sys:String x:Key="Connection.Detecting.Detail">Procurando o processo do jogo</sys:String>
+    <sys:String x:Key="Connection.WaitingForGame">Aguardando jogo</sys:String>
+    <sys:String x:Key="Connection.WaitingForGame.Detail">Conecta quando o jogo abrir</sys:String>
+    <sys:String x:Key="Connection.Connecting">Conectando...</sys:String>
+    <sys:String x:Key="Connection.Connecting.Detail">Verificando a versão do jogo</sys:String>
+    <sys:String x:Key="Connection.Connected">Jogo conectado</sys:String>
+    <sys:String x:Key="Connection.Connected.Detail">Conectado automaticamente</sys:String>
+    <sys:String x:Key="Connection.Connected.NoActiveRun">Inicie uma partida para usar os mods</sys:String>
+    <sys:String x:Key="Connection.Connected.RestrictedMode">Mods desligados na Partida Diária</sys:String>
+    <sys:String x:Key="Connection.Disconnecting">Desconectando...</sys:String>
+    <sys:String x:Key="Connection.Disconnecting.Detail">Desligando os mods</sys:String>
+    <sys:String x:Key="Connection.Disconnected">Desconectado</sys:String>
+    <sys:String x:Key="Connection.Disconnected.Detail">Conexão automática pausada</sys:String>
+    <sys:String x:Key="Connection.IncompatibleVersion">Versão do jogo não suportada</sys:String>
+    <sys:String x:Key="Connection.IncompatibleVersion.Detail">Esta atualização ainda não foi verificada</sys:String>
+    <sys:String x:Key="Connection.AccessDenied">Acesso negado</sys:String>
+    <sys:String x:Key="Connection.AccessDenied.Detail">O Windows bloqueou o acesso ao jogo</sys:String>
+    <sys:String x:Key="Connection.Error">Erro de conexão</sys:String>
+    <sys:String x:Key="Connection.Error.Detail">Tentando de novo automaticamente</sys:String>
+    <sys:String x:Key="Status.ActiveMods">Mods ativos</sys:String>
+    <sys:String x:Key="Status.Of">de</sys:String>
+    <sys:String x:Key="Label.Version">Versão:</sys:String>
+    <sys:String x:Key="Process.Name">Processo do jogo:</sys:String>
+    <sys:String x:Key="Process.Id">ID do processo:</sys:String>
+    <sys:String x:Key="Action.ResetAll">Redefinir tudo</sys:String>
+    <sys:String x:Key="Action.Disconnect">Desconectar</sys:String>
+    <sys:String x:Key="Action.Reconnect">Reconectar</sys:String>
+    <sys:String x:Key="Window.Minimize">Minimizar</sys:String>
+    <sys:String x:Key="Window.Close">Fechar</sys:String>
+    <sys:String x:Key="Window.Language">Idioma</sys:String>
+</ResourceDictionary>

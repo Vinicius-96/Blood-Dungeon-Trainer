@@ -1,0 +1,4 @@
+*.sh text eol=lf
+# Pages that are not the source code of the trainer: kept out of the language statistics.
+index.html linguist-documentation
+assets/References/** linguist-documentation

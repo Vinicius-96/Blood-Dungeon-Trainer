@@ -1,0 +1,150 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:c="clr-namespace:Trainer.UI.Controls"
+                    xmlns:s="clr-namespace:Trainer.UI.Services"
+                    xmlns:vm="clr-namespace:Trainer.UI.ViewModels">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Trainer;component/UI/Styles/Controls.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- BrandLogo: outlines of the owner's drawing -->
+    <ControlTemplate x:Key="BrandLogo">
+        <ControlTemplate.Resources>
+            <Geometry x:Key="BoltEdge">M87.7,4.6 4.5,101.9 1.3,106.9 0.3,109.9 0,113.9 0.5,117.9 3.3,123.9 6.7,127.2 12.7,130.2 16.7,130.5 62.7,130.5 63.6,130.9 63.1,134.9 54.4,174.9 53.8,179.9 54.6,184.9 56.6,188.9 58.7,191.4 61.7,193.6 65.7,195.3 69.7,195.7 74.7,195.2 79.7,193.2 82.7,190.6 163.9,92.9 166.7,88.9 168,85.9 168.9,81.9 168.6,77.9 167,72.9 163.7,68.7 158.7,65.4 153.7,64.2 107.7,64.2 107,63.9 106.8,62.9 108.6,54.9 116.3,21.9 116.8,16.9 115.8,10.9 114.4,7.9 111.7,4.6 107.7,1.8 104.7,0.6 100.7,0 95.7,0.4 90.7,2.4Z</Geometry>
+            <Geometry x:Key="Bolt">M87.7,4.6 4.5,101.9 1.3,106.9 0.3,109.9 0,113.9 0.5,117.9 3.3,123.9 6.7,127.2 12.7,130.2 16.7,130.5 62.7,130.5 63.6,130.9 63.1,134.9 54.4,174.9 53.8,179.9 54.6,184.9 56.6,188.9 58.7,191.4 61.7,193.6 65.7,195.3 69.7,195.7 74.7,195.2 79.7,193.2 82.7,190.6 163.9,92.9 166.7,88.9 168,85.9 168.9,81.9 168.6,77.9 167,72.9 163.7,68.7 158.7,65.4 153.7,64.2 107.7,64.2 107,63.9 106.8,62.9 108.6,54.9 116.3,21.9 116.8,16.9 115.8,10.9 114.4,7.9 111.7,4.6 107.7,1.8 104.7,0.6 100.7,0 95.7,0.4 90.7,2.4ZM95.7,23.7 96.7,23.9 85.9,69.9 85.8,72.9 86.3,75.9 88.7,79.7 91.7,82 95.7,83.2 145.7,83 146.7,83.2 147,83.9 102.6,136.9 74.7,171.5 73.8,170.9 84.8,123.9 84.9,120.9 84.1,117.9 82.3,114.9 79.7,112.6 76.7,111.5 22.7,111.5 21.3,110.9Z</Geometry>
+            <!-- One dash and a gap longer than the edge (15.1 strokes long), so there is a single light. -->
+            <Style x:Key="Light" TargetType="Path">
+                <Setter Property="Data" Value="{StaticResource BoltEdge}" />
+                <Setter Property="Stroke" Value="{StaticResource Brush.Text}" />
+                <Setter Property="StrokeThickness" Value="40" />
+                <Setter Property="StrokeLineJoin" Value="Round" />
+            </Style>
+        </ControlTemplate.Resources>
+        <Viewbox Height="{StaticResource Size.LogoHeight}" UseLayoutRounding="False" SnapsToDevicePixels="False">
+            <Canvas Width="1031.8" Height="195.7">
+                <Path Fill="{StaticResource Brush.Accent}" Data="M87.7,4.6 4.5,101.9 1.3,106.9 0.3,109.9 0,113.9 0.5,117.9 3.3,123.9 6.7,127.2 12.7,130.2 16.7,130.5 62.7,130.5 63.6,130.9 63.1,134.9 54.4,174.9 53.8,179.9 54.6,184.9 56.6,188.9 58.7,191.4 61.7,193.6 65.7,195.3 69.7,195.7 74.7,195.2 79.7,193.2 82.7,190.6 163.9,92.9 166.7,88.9 168,85.9 168.9,81.9 168.6,77.9 167,72.9 163.7,68.7 158.7,65.4 153.7,64.2 107.7,64.2 107,63.9 106.8,62.9 108.6,54.9 116.3,21.9 116.8,16.9 115.8,10.9 114.4,7.9 111.7,4.6 107.7,1.8 104.7,0.6 100.7,0 95.7,0.4 90.7,2.4ZM95.7,23.7 96.7,23.9 85.9,69.9 85.8,72.9 86.3,75.9 88.7,79.7 91.7,82 95.7,83.2 145.7,83 146.7,83.2 147,83.9 102.6,136.9 74.7,171.5 73.8,170.9 84.8,123.9 84.9,120.9 84.1,117.9 82.3,114.9 79.7,112.6 76.7,111.5 22.7,111.5 21.3,110.9ZM518,66.1L498.2,119.1 537.5,119.1 518,66.1z M948.5,50.4L948.5,87.6 966.8,87.6C974.6,87.6 980.8,86.2 985.4,83.5 990,80.8 992.3,75.9 992.3,68.8 992.3,61.7 990.1,56.9 985.5,54.3 981,51.7 974.8,50.4 966.8,50.4L948.5,50.4z M360.6,50.4L360.6,87.6 379,87.6C386.8,87.6 393,86.2 397.6,83.5 402.2,80.8 404.5,75.9 404.5,68.8 404.5,61.7 402.2,56.9 397.7,54.3 393.2,51.7 386.9,50.4 379,50.4L360.6,50.4z M921.5,26.2L969.6,26.2C986.5,26.2 999.1,29.9 1007.1,37.3 1015.2,44.6 1019.2,55 1019.2,68.4 1019.2,81.6 1015.5,91.9 1008,99.2 1004.2,102.8 999.6,105.7 994.2,107.7L993.3,107.9 1031.8,171.7 1000.7,171.7 965.9,111.7 957,111.8 948.5,111.8 948.5,171.7 921.5,171.7 921.5,26.2z M800.9,26.2L897.7,26.2 897.7,50.4 827.8,50.4 827.8,85.1 893.2,85.1 893.2,109.1 827.8,109.1 827.8,147.5 897.7,147.5 897.7,171.7 800.9,171.7 800.9,26.2z M657.1,26.2L684.8,26.2 746,125.6 746,26.2 772.9,26.2 772.9,171.7 744.9,171.7 684,72.2 684,171.7 657.1,171.7 657.1,26.2z M602.2,26.2L629.1,26.2 629.1,171.7 602.2,171.7 602.2,26.2z M507.6,26.2L527.8,26.2 586.3,171.7 556.9,171.7 546.4,143.3 489.2,143.3 478.6,171.7 449.1,171.7 507.6,26.2z M333.7,26.2L381.7,26.2C398.7,26.2 411.2,29.9 419.3,37.3 427.4,44.6 431.4,55 431.4,68.4 431.4,81.6 427.6,91.9 420.1,99.2 416.4,102.8 411.8,105.7 406.3,107.7L405.4,107.9 443.9,171.7 412.8,171.7 378.1,111.7 369.2,111.8 360.6,111.8 360.6,171.7 333.7,171.7 333.7,26.2z M200.1,26.2L317.4,26.2 317.4,50.4 272.5,50.4 272.5,171.7 245.2,171.7 245.2,50.4 200.1,50.4 200.1,26.2z" />
+                <!-- A light that runs along the edge of the bolt. At rest it is out of the path, and the drawing is the owner's. -->
+                <Canvas Clip="{StaticResource Bolt}">
+                    <Path x:Name="Tail" Style="{StaticResource Light}" Opacity="0.4" StrokeDashArray="4.5 25" StrokeDashOffset="4.5" />
+                    <Path x:Name="Middle" Style="{StaticResource Light}" Opacity="0.55" StrokeDashArray="3 25" StrokeDashOffset="3" />
+                    <Path x:Name="Head" Style="{StaticResource Light}" Opacity="0.9" StrokeDashArray="1.5 25" StrokeDashOffset="1.5" />
+                </Canvas>
+            </Canvas>
+        </Viewbox>
+        <ControlTemplate.Triggers>
+            <!-- Rests, runs for 1.8 s and rests again; still when Windows animations are off. -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding Path=(SystemParameters.ClientAreaAnimation)}" Value="True" />
+                    <!-- A minimized window still counts as visible. -->
+                    <Condition Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Normal" />
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="Run">
+                        <Storyboard Timeline.DesiredFrameRate="20">
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Tail" Storyboard.TargetProperty="StrokeDashOffset" Duration="0:0:4" RepeatBehavior="Forever">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:1.2" Value="4.5" />
+                                <LinearDoubleKeyFrame KeyTime="0:0:3" Value="-15.1" />
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Middle" Storyboard.TargetProperty="StrokeDashOffset" Duration="0:0:4" RepeatBehavior="Forever">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:1.2" Value="3" />
+                                <LinearDoubleKeyFrame KeyTime="0:0:3" Value="-16.6" />
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Head" Storyboard.TargetProperty="StrokeDashOffset" Duration="0:0:4" RepeatBehavior="Forever">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:1.2" Value="1.5" />
+                                <LinearDoubleKeyFrame KeyTime="0:0:3" Value="-18.1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+                <MultiDataTrigger.ExitActions>
+                    <StopStoryboard BeginStoryboardName="Run" />
+                </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- BrandName: the letters of the logo without the bolt, in the colour of the text around it -->
+    <ControlTemplate x:Key="BrandName" TargetType="Control">
+        <Viewbox UseLayoutRounding="False" SnapsToDevicePixels="False">
+            <Canvas Width="831.7" Height="145.5">
+                <Path Fill="{TemplateBinding Foreground}" Data="M317.9,39.9L298.1,92.9 337.4,92.9 317.9,39.9z M748.4,24.2L748.4,61.4 766.7,61.4C774.5,61.4 780.7,60 785.3,57.3 789.9,54.6 792.2,49.7 792.2,42.6 792.2,35.5 790,30.7 785.4,28.1 780.9,25.5 774.7,24.2 766.7,24.2L748.4,24.2z M160.5,24.2L160.5,61.4 178.9,61.4C186.7,61.4 192.9,60 197.5,57.3 202.1,54.6 204.4,49.7 204.4,42.6 204.4,35.5 202.1,30.7 197.6,28.1 193.1,25.5 186.8,24.2 178.9,24.2L160.5,24.2z M721.4,0L769.5,0C786.4,-0 799,3.7 807,11.1 815.1,18.4 819.1,28.8 819.1,42.2 819.1,55.4 815.4,65.7 807.9,73 804.1,76.6 799.5,79.5 794.1,81.5L793.2,81.7 831.7,145.5 800.6,145.5 765.8,85.5 756.9,85.6 748.4,85.6 748.4,145.5 721.4,145.5 721.4,0z M600.8,0L697.6,0 697.6,24.2 627.7,24.2 627.7,58.9 693.1,58.9 693.1,82.9 627.7,82.9 627.7,121.3 697.6,121.3 697.6,145.5 600.8,145.5 600.8,0z M457,0L484.7,0 545.9,99.4 545.9,0 572.8,0 572.8,145.5 544.8,145.5 483.9,46 483.9,145.5 457,145.5 457,0z M402.1,0L429,0 429,145.5 402.1,145.5 402.1,0z M307.5,0L327.7,0 386.2,145.5 356.8,145.5 346.3,117.1 289.1,117.1 278.5,145.5 249,145.5 307.5,0z M133.6,0L181.6,0C198.6,-0 211.1,3.7 219.2,11.1 227.3,18.4 231.3,28.8 231.3,42.2 231.3,55.4 227.5,65.7 220,73 216.3,76.6 211.7,79.5 206.2,81.5L205.3,81.7 243.8,145.5 212.7,145.5 178,85.5 169.1,85.6 160.5,85.6 160.5,145.5 133.6,145.5 133.6,0z M-0,0L117.3,0 117.3,24.2 72.4,24.2 72.4,145.5 45.1,145.5 45.1,24.2 -0,24.2 -0,0z" />
+            </Canvas>
+        </Viewbox>
+    </ControlTemplate>
+
+    <!-- PlatformBadge -->
+    <ControlTemplate x:Key="PlatformBadge">
+        <Border Height="{StaticResource Size.BadgeHeight}" CornerRadius="{StaticResource Radius.Badge}" Background="{StaticResource Brush.Store}" Padding="{StaticResource Padding.Badge}">
+            <c:CssText Text="MS Store | PC Game Pass" FontSize="{StaticResource FontSize.Badge}" FontWeight="SemiBold" LineHeight="20" Foreground="{StaticResource Brush.OnStore}" />
+        </Border>
+    </ControlTemplate>
+
+    <!-- FeatureRow: HotkeyBadge + name + MultiplierSlider + ToggleSwitch -->
+    <DataTemplate DataType="{x:Type vm:FeatureViewModel}">
+        <Border Height="{StaticResource Size.RowHeight}" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Brush.Divider}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{StaticResource Column.Hotkey}" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="44" />
+                </Grid.ColumnDefinitions>
+                <Border Height="{StaticResource Size.HotkeyHeight}" VerticalAlignment="Top" Margin="0,11,0,0" CornerRadius="{StaticResource Radius.Badge}" Background="{StaticResource Brush.HotkeyBackground}">
+                    <c:CssText Text="{Binding Hotkey}" FontSize="{StaticResource FontSize.Caption}" FontWeight="Medium" LineHeight="26"
+                               HorizontalAlignment="Center" Foreground="{StaticResource Brush.HotkeyText}" />
+                </Border>
+                <StackPanel x:Name="Texts" Grid.Column="2" VerticalAlignment="Top" Margin="0,14,0,0">
+                    <c:CssText s:Localized.Key="{Binding NameKey}" FontWeight="Medium" LineHeight="20" HorizontalAlignment="Left" />
+                    <Grid x:Name="Multiplier" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="44" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Style="{StaticResource MultiplierSlider}" Maximum="{Binding LastStep}" Value="{Binding Step, Mode=TwoWay}"
+                                IsEnabled="{Binding CanUse}" s:Localized.NameKey="{Binding NameKey}" s:Localized.HelpKey="{Binding DescriptionKey}" />
+                        <c:CssText Grid.Column="1" Text="{Binding ValueText}" FontSize="{StaticResource FontSize.Secondary}" FontWeight="SemiBold"
+                                   LineHeight="22" HorizontalAlignment="Right" />
+                    </Grid>
+                </StackPanel>
+                <c:ToggleSwitch Grid.Column="4" VerticalAlignment="Top" Margin="0,2,0,0" IsOn="{Binding IsOn}" Command="{Binding ToggleCommand}" IsEnabled="{Binding CanUse}"
+                                s:Localized.NameKey="{Binding NameKey}" s:Localized.HelpKey="{Binding DescriptionKey}" />
+            </Grid>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding HasValue}" Value="True">
+                <Setter TargetName="Multiplier" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Texts" Property="Margin" Value="0,3,0,0" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- FeatureCategoryCard content -->
+    <DataTemplate DataType="{x:Type vm:CategoryViewModel}">
+        <StackPanel>
+            <c:CssText s:Localized.Key="{Binding NameKey}" FontSize="{StaticResource FontSize.CardTitle}" FontWeight="Bold" LineHeight="20" Margin="0,0,0,10" HorizontalAlignment="Left" />
+            <ItemsControl ItemsSource="{Binding Features}" Focusable="False" />
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- Connection icon -->
+    <ControlTemplate x:Key="ConnectionIcon">
+        <Grid Width="20" Height="20" UseLayoutRounding="False">
+            <Ellipse x:Name="Disc" Fill="{StaticResource Brush.SwitchOff}" />
+            <Path x:Name="Mark" Stroke="{StaticResource Brush.OnAccent}" StrokeThickness="2" Data="M5.8,10 H5.9 M9.95,10 H10.05 M14.1,10 H14.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Icon}" Value="Check">
+                <Setter TargetName="Disc" Property="Fill" Value="{StaticResource Brush.Accent}" />
+                <Setter TargetName="Mark" Property="Data" Value="M5.8,10.3 L8.6,13.1 L14.2,7.1" />
+                <Setter TargetName="Mark" Property="StrokeStartLineCap" Value="Flat" />
+                <Setter TargetName="Mark" Property="StrokeEndLineCap" Value="Flat" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Icon}" Value="Alert">
+                <Setter TargetName="Mark" Property="Data" Value="M10,5.4 V11 M10,14.5 V14.6" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+</ResourceDictionary>

@@ -1,0 +1,38 @@
+<Project>
+  <!-- Everything that every trainer shares. All of it is compiled into the exe itself, so there is a single small file to send. -->
+  <PropertyGroup>
+    <!-- Part of Windows 10 (1903 and later) and Windows 11, so nobody has to install it and it does not travel in the exe. -->
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The same for every game: the shared XAML refers to its parts by this name. The build gives the file its own name. -->
+    <AssemblyName>Trainer</AssemblyName>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <!-- Leaves no path of this computer in the exe. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Shared>$(MSBuildThisFileDirectory)</Shared>
+    <NativeDll>$(Shared)..\builds\native\Trainer.Native.dll</NativeDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Remove="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Compile Include="$(Shared)Core\**\*.cs" Exclude="$(Shared)Core\obj\**;$(Shared)Core\bin\**" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(Shared)Native\Interop\**\*.cs" Link="Native\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(Shared)UI\**\*.cs" Exclude="$(Shared)UI\obj\**;$(Shared)UI\bin\**" Link="UI\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Page Include="$(Shared)UI\**\*.xaml" Exclude="$(Shared)UI\obj\**;$(Shared)UI\bin\**" Link="UI\%(RecursiveDir)%(Filename)%(Extension)" Generator="MSBuild:Compile" />
+    <Page Include="Localization\*.xaml" Generator="MSBuild:Compile" />
+    <Resource Include="$(Shared)UI\Assets\Fonts\*.ttf" Link="UI\Assets\Fonts\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(Shared)UI\Assets\Sounds\*.wav" LogicalName="Sounds.%(Filename).wav" />
+    <EmbeddedResource Include="$(Shared)..\LICENSE.txt" LogicalName="Licenses.LICENSE.txt" />
+    <EmbeddedResource Include="$(Shared)UI\Assets\Fonts\OFL.txt" LogicalName="Licenses.OFL.txt" />
+    <EmbeddedResource Include="$(NativeDll)" LogicalName="Trainer.Native.dll" />
+  </ItemGroup>
+  <Target Name="RequireNativeCore" BeforeTargets="PrepareForBuild" Condition="!Exists('$(NativeDll)')">
+    <Error Text="Native core not found. Build it first with scripts/build.ps1." />
+  </Target>
+</Project>

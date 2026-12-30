@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\Trainer.props" />
+  <PropertyGroup>
+    <AssemblyTitle>Blood Dungeon Trainer</AssemblyTitle>
+    <RootNamespace>Trainer.Games.BloodDungeon</RootNamespace>
+    <StartupObject>Trainer.Games.BloodDungeon.Program</StartupObject>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Assets\trainer.ico')">Assets\trainer.ico</ApplicationIcon>
+  </PropertyGroup>
+</Project>

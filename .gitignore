@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+builds/
+artifacts/
+TestResults/
+*.user
+# The program goes to Releases, never here.
+release/
