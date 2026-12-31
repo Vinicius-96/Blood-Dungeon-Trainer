@@ -8,7 +8,7 @@ Trainer gratuito para jogar **Blood Dungeon** sozinho e offline, na versão da M
 
 > **Projeto independente.** Não é um produto oficial e não tem vínculo com a Messhof nem com a Microsoft. Blood Dungeon pertence aos seus donos.
 
-> **Aviso sobre o antivírus:** o trainer é novo e não tem assinatura digital, e o antivírus da Microsoft pode acusar o arquivo como vírus ou bloquear o download. Provavelmente é um alarme falso, mas a Microsoft ainda não confirmou. Se ele for bloqueado, não desligue sua proteção.
+> **Aviso sobre o antivírus:** em 30/12/2026, a Microsoft analisou este arquivo, concluiu que ele não é malware e removeu a detecção. Se o antivírus ainda acusar, atualize-o e baixe de novo. Como o trainer não tem assinatura digital, o Windows ainda pode mostrar um aviso ao abrir. Se ele for bloqueado, não desligue sua proteção.
 
 ## Versões e requisitos
 
